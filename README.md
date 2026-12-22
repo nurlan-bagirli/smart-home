@@ -1,30 +1,15 @@
-# Nurlan Home · Sensor Studio
+# Nurlan Home · ESP32 Canlı Sensor Paneli
 
-A polished Azerbaijani smart-home dashboard prototype for Xiaomi Mi Temperature and Humidity Monitor 2 sensors and future ESP32 integrations.
+Üç ədəd **Xiaomi Mi Temperature and Humidity Monitor 2 (`LYWSD03MMC`)** sensorundan **ESP32** vasitəsilə hər 1 dəqiqədən bir toplanıb **Supabase (`sensor_readings`)** bazasına göndərilən göstəriciləri canlı izləmək üçün PWA veb-paneli.
 
-## Current status
+## Arxitektura
 
-- Responsive dark/light dashboard UI
-- Room cards for three Xiaomi BLE sensors
-- Temperature trend chart (demo data)
-- Demo comfort indicator, event log, scenario buttons
-- CSV export for sample data
-- No external libraries or build step required
+`Xiaomi BLE sensorları (3 otaq) → ESP32 Gateway (1 dəq interval) → Supabase Postgres → GitHub Pages PWA`
 
-**Important:** this first version is a UI prototype and uses sample values. GitHub Pages cannot directly scan arbitrary Xiaomi BLE advertisement packets. To display real readings, add a local gateway (for example, ESP32) and connect its data interface to the page.
+## Əsas imkanlar
 
-## Publish with GitHub Pages
-
-1. Open **Settings → Pages** for this repository.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch **main** and folder **/(root)**, then press **Save**.
-4. After GitHub finishes publishing, open the URL shown in Pages settings.
-
-## Next development steps
-
-1. Validate BLE advertisement format for each LYWSD03MMC sensor.
-2. Build an ESP32 BLE-to-Wi-Fi data bridge.
-3. Replace demo values with real readings.
-4. Add persistent history and alerts.
-
-Built as a personal learning project.
+- **Canlı otaq kartları:** Mətbəx, Yataq otağı və Qonaq otağı üçün cari temperatur, 1 saatlıq trend, rütubət, batareya gərginliyi (`mV` + təxmini `%`), seçilmiş dövr üzrə `Min/Maks` və `CANLI / GECİKİR / KÖHNƏ` statusu.
+- **Tam dövr tarixçəsi (6 saat / 24 saat / 7 gün / 30 gün):** Supabase `1000` sətir limitinə ilişmədən seçilmiş dövrü səhifələmə (`.range()`) ilə tam yükləyir, sonrakı yeniləmələrdə isə hər 30 saniyədə yalnız yeni əlavə olunan sətirləri çəkir.
+- **İnteraktiv qrafiklər:** Temperatur, rütubət və batareya üzrə toxunmaqla dəqiq nöqtəni və kəsişmə xəttini (crosshair) göstərən yüksək sıxlıqlı `<canvas>` qrafikləri.
+- **İqlim hədləri və xəbərdarlıqlar:** Otaqlar üzrə statistika cədvəli, fərdiləşdirilən aşağı/yuxarı temperatur və rütubət hədləri, gecikmiş sensor/zəif batareya xəbərdarlığı, səs və brauzer bildirişi.
+- **İxrac və ehtiyat nüsxə:** CSV ixracı, JSON ehtiyat nüsxəsi və bərpa funksiyası.
