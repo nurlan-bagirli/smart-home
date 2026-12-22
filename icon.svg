@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" role="img" aria-label="Nurlan Home">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#132342"/>
+      <stop offset="100%" stop-color="#0b1224"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#75f0c4"/>
+      <stop offset="100%" stop-color="#91b4ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="44" fill="url(#bg)"/>
+  <rect x="8" y="8" width="176" height="176" rx="38" fill="none" stroke="#2a3a58" stroke-width="4"/>
+  <path d="M54 140V52h22l42 58V52h20v88h-22L74 82v58H54z" fill="url(#accent)"/>
+</svg>
